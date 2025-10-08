@@ -14,7 +14,7 @@ export default function AuthScreen() {
       </View>
       <View style={styles.buttonContainer}>
         <CustomButton label="로그인하기" />
-        <Link href={"/"} style={styles.signupText}>
+        <Link href={"/auth/login"} style={styles.signupText}>
           이메일로 가입하기
         </Link>
       </View>
