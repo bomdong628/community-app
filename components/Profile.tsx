@@ -1,0 +1,67 @@
+import { colors } from "@/constants";
+import { ReactNode } from "react";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+
+interface ProfileProps {
+  onPress: () => void;
+  nickname: string;
+  imageUri?: string;
+  createdAt: string;
+  option?: ReactNode;
+}
+
+export default function Profile({
+  onPress,
+  nickname,
+  imageUri,
+  createdAt,
+  option,
+}: ProfileProps) {
+  return (
+    <View style={styles.container}>
+      <Pressable style={styles.profileContainer} onPress={onPress}>
+        <Image
+          style={styles.avatar}
+          source={
+            imageUri ? imageUri : require("@/assets/images/default-avatar.png")
+          }
+        />
+        <View style={{ gap: 4 }}>
+          <Text style={styles.nickname}>{nickname}</Text>
+          <Text style={styles.createdAt}>{createdAt}</Text>
+        </View>
+      </Pressable>
+      {option}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  profileContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  avatar: {
+    width: 50,
+    height: 50,
+    borderRadius: 50,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.GREY_300,
+  },
+  nickname: {
+    fontSize: 15,
+    fontWeight: "bold",
+    color: colors.BLACK,
+  },
+  createdAt: {
+    fontSize: 15,
+    color: colors.GREY_500,
+  },
+});
