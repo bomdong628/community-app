@@ -2,6 +2,8 @@ const colors = {
   WHITE: "#FFF",
   BLACK: "#000",
   ORANGE_600: "#FF6B57",
+  RED_100: "#FFDFDF",
+  RED_500: "#FF5F5F",
   GREY_100: "#F6F6F6",
   GREY_200: "#E2E8F0",
   GREY_300: "#D1D5DB",
