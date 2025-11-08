@@ -46,12 +46,19 @@ function useAuth() {
   const loginMutation = useLogin();
   const signupMutaion = useSignup();
 
+  const logout = () => {
+    deleteHeader("Authorization");
+    deleteSecureStore("accessToken");
+    queryClient.resetQueries({ queryKey: ["auth"] });
+  };
+
   return {
     auth: {
       id: data?.id || "",
     },
     loginMutation,
     signupMutaion,
+    logout,
   };
 }
 
