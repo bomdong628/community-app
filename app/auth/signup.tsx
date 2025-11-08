@@ -2,6 +2,7 @@ import EmailInput from "@/components/EmailInput";
 import FixedBottomCTA from "@/components/FixedBottomCTA";
 import PasswordConfirmInput from "@/components/PasswordConfirmInput";
 import PasswordInput from "@/components/PasswordInput";
+import useAuth from "@/hooks/queries/useAuth";
 import { FormProvider, useForm } from "react-hook-form";
 import { StyleSheet, View } from "react-native";
 
@@ -12,11 +13,17 @@ type FormValues = {
 };
 
 export default function SignupScreen() {
+  const { signupMutaion } = useAuth();
   const signupForm = useForm<FormValues>({
     defaultValues: { email: "", password: "", passwordConfirm: "" },
   });
 
-  const onSubmit = (formValues: FormValues) => console.log(formValues);
+  const onSubmit = (formValues: FormValues) => {
+    signupMutaion.mutate({
+      email: formValues.email,
+      password: formValues.password,
+    });
+  };
 
   return (
     <FormProvider {...signupForm}>
